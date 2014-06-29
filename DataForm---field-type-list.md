@@ -16,7 +16,8 @@
 ```
 - autocomplete (input field with autocomplete feature using [twitter typeahead](https://twitter.github.io/typeahead.js/) and ajax features  using relation.fieldname and search() method
 ```php
-   $form->add('author.fullname','Author','autocomplete')->search(array('firstname','lastname'));
+   $form->add('author.fullname','Author','autocomplete')
+        ->search(array('firstname','lastname'));
 ```
 - tags (input field with multiple autocomplete feature, using twitter typeahead and [TagsInput](https://github.com/TimSchlechter/bootstrap-tagsinput)
 ```php
