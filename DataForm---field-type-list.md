@@ -1,0 +1,24 @@
+- text (input field) 
+´´´php
+  $form->add('title','Title', 'text'); //field name, label, type
+´´´
+- textarea (textarea field)
+´´´php
+  $form->add('body','Body', 'textarea')->rule('required'); //validation
+´´´
+- redactor (textarea rendered as **wysiwyg** via redactor mit lic. version 7.6.1 old but good)
+´´´php
+   $form->add('body','Body', 'redactor'); 
+´´´
+- image (file field with some image utils bundled using [intervention image](https://github.com/Intervention/image): preview, resize, crop, ...
+´´´php
+   $form->add('photo','Photo', 'image')->move('uploads/images/')->preview(80,80);
+´´´
+- autocomplete (input field with autocomplete feature using [twitter typeahead](https://twitter.github.io/typeahead.js/) and ajax features  using relation.fieldname and search() method
+´´´php
+   $form->add('author.fullname','Author','autocomplete')->search(array('firstname','lastname'));
+´´´
+- tags (input field with multiple autocomplete feature, using twitter typeahead and [TagsInput](https://github.com/TimSchlechter/bootstrap-tagsinput)
+´´´php
+   $form->add('categories.name','Categories','tags'); 
+´´´
