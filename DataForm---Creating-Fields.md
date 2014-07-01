@@ -13,3 +13,42 @@ by default _$this->value_  is filled by the value stored in the db  and _$this->
 Most of time if field is "simple" (doesn't require transformations) you need only to override build().
 Like this one:
 https://github.com/zofe/rapyd-laravel/blob/master/src/Zofe/Rapyd/DataForm/Field/Redactor.php
+
+
+If you don't know how to setup a custom Namespace in Laravel this is a mini how-to:
+
+
+- make a \app\Yourname  folder 
+- make a \app\Yourname\Field  folder
+in this folder put your fields:
+```php
+<?php namespace Yourname\Field;
+use Illuminate\Support\Facades\Form;
+use Zofe\Rapyd\Rapyd;
+use Zofe\Rapyd\DataForm\Field;
+
+class Myfield extends Field {
+....
+```
+- in your main (laravel) composer.json add this declaration:
+```json
+"autoload": {
+    "psr-0": {
+           "Yourname": "app/"
+    }
+},
+```
+- then you must regenerate autoload by 
+```sh
+composer dump-autoload” 
+```
+- then you should be able to use your own fields:
+```php
+$form->add('customfield','Asdasd','\Yourname\Field\Myfield');
+```
+
+obviously if you need to include js/css assets you can put it on a /public/yourname/ folder then referencing in your field using:
+```php
+Rapyd::js('yourname/myfield.min.js');
+Rapyd::css('yourname/myfield.css');
+```
