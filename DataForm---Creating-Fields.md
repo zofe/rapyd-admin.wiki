@@ -17,6 +17,7 @@ https://github.com/zofe/rapyd-laravel/blob/master/src/Zofe/Rapyd/DataForm/Field/
 
 If you don't know how to setup a custom Namespace in Laravel this is a mini how-to:
 
+### Custom Namespace in Laravel for managing fields
 
 - make a \app\Yourname  folder 
 - make a \app\Yourname\Field  folder
