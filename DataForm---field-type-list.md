@@ -11,6 +11,11 @@
 $edit->add('categories','Categories','checkboxgroup')
      ->options(Category::lists("name", "category_id"));
 ```
+- radiogroup, as checkboxgroup you can use option, options() to fill values
+```php
+ $edit->add('gender','Gender','radiogroup')
+->option('F','Female')->option('M','Male')->option('R','Ruben');
+```
 - textarea (textarea field)
 ```php
   $form->add('body','Body', 'textarea')->rule('required'); //validation
