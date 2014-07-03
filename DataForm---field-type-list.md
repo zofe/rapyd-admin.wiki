@@ -2,7 +2,11 @@
 ```php
   $form->add('title','Title', 'text'); //field name, label, type
 ```
-- checkboxgroup (checkbox list, usually using relation.fieldname to store values in a pivot table, for a belongsTo relation
+- checkbox, usually used to work with a boolean 0-1 value,  but it can be configured on different values (to be usable also for enum fields)
+```php
+ $edit->add('public','Public','checkbox');
+```
+- checkboxgroup (checkbox list), usually using relation.fieldname to store values in a pivot table, for a belongsTo relation
 ```php
 $edit->add('categories','Categories','checkboxgroup')
      ->options(Category::lists("name", "category_id"));
