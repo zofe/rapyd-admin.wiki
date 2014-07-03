@@ -1,6 +1,6 @@
 To use your custom field on DataForm/DataEdit you need to specify the class namespace
 ```php
-$form->add('hexcolor','Color','\MyNameSpace\Fields\Colorpicker');
+$form->add('hexcolor','Color','MyNameSpace\Fields\Colorpicker');
 ```
 This class:
 - must extend **\Zofe\Rapyd\DataForm\Field**
@@ -28,7 +28,7 @@ in this folder put your fields:
 <?php namespace Yourname\Field;
 use Illuminate\Support\Facades\Form;
 use Zofe\Rapyd\Rapyd;
-use Zofe\Rapyd\DataForm\Field;
+use Zofe\Rapyd\DataForm\Field\Field;
 
 class Myfield extends Field {
 ....
@@ -43,7 +43,8 @@ class Myfield extends Field {
 ```
 - then you must regenerate autoload by 
 ```sh
-composer dump-autoload” 
+composer dump-autoload
+php artisan dump-autoload
 ```
 - then you should be able to use your own fields:
 ```php
