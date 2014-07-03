@@ -48,7 +48,7 @@ php artisan dump-autoload
 ```
 - then you should be able to use your own fields:
 ```php
-$form->add('customfield','Asdasd','\Yourname\Field\Myfield');
+$form->add('customfield','Asdasd','Yourname\Field\Myfield');
 ```
 
 obviously if you need to include js/css assets you can put it on a /public/yourname/ folder then referencing in your field using:
