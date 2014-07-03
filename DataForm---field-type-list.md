@@ -2,6 +2,11 @@
 ```php
   $form->add('title','Title', 'text'); //field name, label, type
 ```
+- checkboxgroup (checkbox list, usually using relation.fieldname to store values in a pivot table, for a belongsTo relation
+```php
+$edit->add('categories','Categories','checkboxgroup')
+     ->options(Category::lists("name", "category_id"));
+```
 - textarea (textarea field)
 ```php
   $form->add('body','Body', 'textarea')->rule('required'); //validation
