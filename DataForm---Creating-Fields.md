@@ -3,7 +3,7 @@ To use your custom field on DataForm/DataEdit you need to specify the class name
 $form->add('hexcolor','Color','MyNameSpace\Fields\Colorpicker');
 ```
 This class:
-- must extend **\Zofe\Rapyd\DataForm\Field**
+- must extend **\Zofe\Rapyd\DataForm\Field\Field**
 - this class must have at least a property "type" for example $type = 'colorpicker';
 - in this class you should override _build()_ method  to fill _$this->output_   based on  field 'status'
 (field status is a property that dataform share with fields,  it can be: "show,create,modify, hidden")
