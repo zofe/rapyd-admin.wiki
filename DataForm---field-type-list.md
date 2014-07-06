@@ -37,7 +37,7 @@ $edit->add('categories','Categories','checkboxgroup')
 ```php
    $form->add('categories.name','Categories','tags'); 
 ```
-- colorpicker (input field with colorpicker for hex values http://mjolnic.github.io/bootstrap-colorpicker/)
+- colorpicker (input field with colorpicker for hex values [bootstrap-colorpicke](http://mjolnic.github.io/bootstrap-colorpicker/))
 ```php
    $form->add('color','Color','colorpicker'); 
 ```
