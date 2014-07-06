@@ -14,7 +14,7 @@ $edit->add('categories','Categories','checkboxgroup')
 - radiogroup, as checkboxgroup you can use option, options() to fill values
 ```php
  $edit->add('gender','Gender','radiogroup')
-->option('F','Female')->option('M','Male')->option('R','Ruben');
+->option('F','Female')->option('M','Male');
 ```
 - textarea (textarea field)
 ```php
@@ -36,4 +36,8 @@ $edit->add('categories','Categories','checkboxgroup')
 - tags (input field with multiple autocomplete feature, using twitter typeahead and [TagsInput](https://github.com/TimSchlechter/bootstrap-tagsinput)
 ```php
    $form->add('categories.name','Categories','tags'); 
+```
+- colorpicker (input field with colorpicker for hex values http://mjolnic.github.io/bootstrap-colorpicker/)
+```php
+   $form->add('color','Color','colorpicker'); 
 ```
