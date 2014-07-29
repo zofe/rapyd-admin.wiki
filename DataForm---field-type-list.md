@@ -41,3 +41,8 @@ $edit->add('categories','Categories','checkboxgroup')
 ```php
    $form->add('color','Color','colorpicker'); 
 ```
+
+- daterange:  two date field that works together to make a WHERE BETWEEN,  to be used on filters:
+```php
+  $filter->add('publication_date','data pubblicazione','daterange');
+```
