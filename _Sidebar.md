@@ -4,6 +4,7 @@
 - [Publish Config and Assets](https://github.com/zofe/rapyd-laravel/wiki/Install#publish--override-configuration-optional)
 
 # Widgets
+- [DataSet](https://github.com/zofe/rapyd-laravel/wiki/DataSet)
 - [DataEdit](https://github.com/zofe/rapyd-laravel/wiki/DataEdit)
 
 # Forms & Fields
