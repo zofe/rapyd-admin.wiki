@@ -42,7 +42,13 @@ $edit->add('categories','Categories','checkboxgroup')
    $form->add('color','Color','colorpicker'); 
 ```
 
-- daterange:  two date field that works together to make a WHERE BETWEEN,  to be used on filters:
+- date:  simple date field (https://github.com/eternicode/bootstrap-datepicker/) 
+it support some local (ie: 'it','en','de'), and some format (ie: 'm/d/Y', 'd.m.Y')
 ```php
-  $filter->add('publication_date','data pubblicazione','daterange');
+  $form->add('publication_date','pub. date','daterange')->format('d/m/Y', 'it');
+```
+- daterange:  two date field that works together to make a WHERE BETWEEN,  to be used on filters.
+it support some local & format like date field
+```php
+  $filter->add('publication_date','pub. date','daterange')->format('d/m/Y', 'it');
 ```
