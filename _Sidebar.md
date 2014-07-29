@@ -9,6 +9,6 @@
 
 # Customize & Extend
 
-- [Custom Form Layout](http://www.rapyd.com/rapyd-demo/styledform)
+- [Custom Form Layout](https://github.com/zofe/rapyd-laravel/wiki/Custom-Form-Layout)
 - [Creating Form Fields](https://github.com/zofe/rapyd-laravel/wiki/Creating-Fields)
 
