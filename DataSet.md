@@ -4,7 +4,7 @@ It add the ability to order result and keep persistence of all params in query s
 i.e.:
 ```
 /dataset/uri?page=2&ord=-name   will get page 2 order by "name" descending
-/dataset/uri?page=3&ord=name&other=xx  will get page 3 order by "name" and keeping "other=xx"
+/dataset/uri?page=3&ord=name&other=xx  will get page 3 order by "name"
 ```
 
 in a controller 
@@ -14,7 +14,8 @@ in a controller
    $dataset = DataSet::source("tablename")->paginate(10)->getSet();
 
    //or using query
-   $dataset = DataSet::source(DB::table('users')->select('name', 'email'))->paginate(10)->getSet();
+   $dataset = DataSet::source(DB::table('users')->select('name', 'email'))
+                      ->paginate(10)->getSet();
 
    //or using eloquent model or eloquent builder 
    $dataset = DataSet::source(new Article)->paginate(10)->getSet();
@@ -43,7 +44,7 @@ in a view you can use
 </p>
 ```
 
-As you see you can build a dataset  using "one row of code" (using method chaining),
+As you see you can build a dataset  using "one row of code" (with chaining),
 however I suggest you this alternative syntax
 to be more in "standard"  with other widgets:
 
