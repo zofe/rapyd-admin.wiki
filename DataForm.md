@@ -15,7 +15,8 @@ It will build a bootstrap form, on submit it  will check rules and if validation
    //some enhanced field (images, wysiwyg, autocomplete, etc..):
    $form->add('photo','Photo', 'image')->move('uploads/images/')->preview(80,80);
    $form->add('body','Body', 'redactor'); //wysiwyg editor
-   $form->add('author.fullname','Author','autocomplete')->search(array('firstname','lastname'));
+   $form->add('author.fullname','Author','autocomplete')
+        ->search(array('firstname','lastname'));
    $form->add('categories.name','Categories','tags'); //tags field
    
    //you can also use shorthand methods, add{Type}(...
