@@ -10,5 +10,5 @@
 # Customize & Extend
 
 - [Custom Form Layout](http://www.rapyd.com/rapyd-demo/styledform)
-- [Creating Fields](https://github.com/zofe/rapyd-laravel/wiki/Creating-Fields)
+- [Creating Form Fields](https://github.com/zofe/rapyd-laravel/wiki/Creating-Fields)
 
