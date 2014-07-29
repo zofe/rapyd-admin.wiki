@@ -7,6 +7,7 @@
 _presentation_
 - [DataSet](https://github.com/zofe/rapyd-laravel/wiki/DataSet)
 - [DataGrid](https://github.com/zofe/rapyd-laravel/wiki/DataGrid)
+- [DataFilter](https://github.com/zofe/rapyd-laravel/wiki/DataFilter)
 
 _editing_
 - [DataForm](https://github.com/zofe/rapyd-laravel/wiki/DataForm)
