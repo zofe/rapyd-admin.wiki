@@ -23,9 +23,9 @@ If you don't know how to setup a custom Namespace in Laravel this is a mini how-
 
 - make a \app\Yourname  folder 
 - make a \app\Yourname\Field  folder
-- make a \public\yourname folder
 
-in this folder put your fields:
+
+in this last folder put your fields:
 ```php
 <?php namespace Yourname\Field;
 use Illuminate\Support\Facades\Form;
