@@ -24,8 +24,8 @@ It should be used in conjunction with a DataSet or DataGrid to filter results.
 
 Since DataFilter use GET method, it's trivial to make filter-links:
 ```
-/datafilter/uri?title=Article+10&search=1     search for "Article 10" in title
-/datafilter/uri?category_id=1&search=1       search for articles related to "Category 1" ..
+/datafilter/uri?title=Article+10&search=1    search for "Article 10" in title
+/datafilter/uri?category_id=1&search=1  search for articles related to Cat. 1
 ```
 
 DataFilter can work with multiple fields  or, if you prefer,  you can add a generic single field to do a free search.
