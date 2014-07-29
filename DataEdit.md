@@ -1,0 +1,34 @@
+DataEdit extends DataForm, it's a full CRUD application for given Entity.  
+It has status (create, modify, show) and actions (insert, update, delete) 
+It detect status by simple query string semantic:
+
+```
+  /dataedit/uri                     empty form    to CREATE new records
+  /dataedit/uri?show={record_id}    filled output to READ record (without form)
+  /dataedit/uri?modify={record_id}  filled form   to UPDATE a record
+  /dataedit/uri?delete={record_id}  perform   record DELETE
+  ...
+```
+
+```php
+   //simple crud for Article entity
+   $edit = DataEdit::source(new Article);
+   $edit->link("article/list","Articles", "TR")->back();
+   $edit->add('title','Title', 'text')->rule('required');
+   $edit->add('body','Body','textarea')->rule('required');
+   $edit->add('download','Attachment', 'file')->rule('mime:pdf')->move('uploads/pdf/');
+   $edit->add('photo','Photo', 'image')->rule('mimes:jpeg')->move('uploads/images/')->fit(320,240);
+   $edit->add('author.fullname','Author','autocomplete')->search(array('firstname','lastname'));
+   
+   return $edit->view('crud', compact('edit'));
+
+```
+
+```php
+   #crud.blade.php
+  {{ $edit }}
+```
+As you see you can append fields and links, while the "buttons" (save, undo, delete, etc..) and messages (like delete confirmation) are fully managed by dataedit.  
+You can add a ```->back()``` or more specific ```->back('do_delete|update')``` to a link if you want to auto-pull back  after all actions (or after some of these).
+
+note: we use _$edit->view_  method  instead _View::make_ for a reason: DataEdit must manage  redirects. With other widgets you should use View facade as default.    
