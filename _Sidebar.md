@@ -5,6 +5,7 @@
 
 # Widgets
 - [DataSet](https://github.com/zofe/rapyd-laravel/wiki/DataSet)
+- [DataGrid](https://github.com/zofe/rapyd-laravel/wiki/DataGrid)
 - [DataEdit](https://github.com/zofe/rapyd-laravel/wiki/DataEdit)
 
 # Forms & Fields
