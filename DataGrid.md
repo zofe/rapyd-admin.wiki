@@ -11,7 +11,7 @@ in a controller
    $grid->add('author.firstname','Body'); //relation.fieldname 
    $grid->add('{{ substr($body,0,20) }}...','Body'); //blade syntax with main field
    $grid->add('{{ $author->firstname }}','Author'); //blade syntax with related field
-   $grid->edit('/dataedit/uri', 'Edit','modify|delete'); //shortcut to link DataEdit actions
+   $grid->edit('/dataedit/uri', 'Edit','modify|delete'); //shortcut to link DataEdit
    $grid->orderBy('article_id','desc'); //default orderby
    $grid->paginate(10); //pagination
 
@@ -31,8 +31,8 @@ styling a datagrid
 
 ```php
    ...
-   $grid->add('title','Title', true)->style("width:100px"); //adding style to th
-   $grid->add('body','Body')->attributes(array("class"=>"custom_column")); //adding class to a th
+   $grid->add('title','Title', true)->style("width:100px"); 
+   $grid->add('body','Body')->attributes(array("class"=>"custom_column"));
    ...
     //row and cell manipulation via closure
     $grid->row(function ($row) {
@@ -52,7 +52,7 @@ datagrid supports also csv output, so it can be used as "report" tool.
    $grid->add('body','Body')
    ...
    $grid->buildCSV();  //  force download 
-   $grid->buildCSV('export_articles', 'Y-m-d.His');  //  force download with custom name and stamp
+   $grid->buildCSV('export_articles', 'Y-m-d.His');  // force download with custom name
    $grid->buildCSV('uploads/filename', 'Y-m-d');  // write on file 
     ...
 ```
