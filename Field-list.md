@@ -53,7 +53,7 @@ it support some local & format like date field
   $filter->add('publication_date','pub. date','daterange')->format('d/m/Y', 'it');
 ```
 
-- auto:  a simple way to pass values to your model without output.
+- auto:  a simple way to pass values to your model without output,  you must use insertValue() and/or updateValue() to 
 ```php
   $filter->add('myfield','','auto')->insertValue('myvalue');
   $filter->add('anotherfield','','auto')->updateValue('anothervalue');
