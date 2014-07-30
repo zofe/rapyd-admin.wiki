@@ -43,7 +43,7 @@ $edit->add('categories','Categories','checkboxgroup')
 ```
 
 - date:  simple date field (https://github.com/eternicode/bootstrap-datepicker/) 
-it support many locale (ie: 'it','en','de' [complete list](https://github.com/eternicode/bootstrap-datepicker/tree/master/js/locales)), and some format (ie: 'm/d/Y', 'd.m.Y', basically you can use only m d Y but arranged/splitted as you like).
+it support many locale (ie: 'it','en','de' [complete list](https://github.com/eternicode/bootstrap-datepicker/tree/master/js/locales)), and some format (ie: 'm/d/Y', 'd.m.Y', etc. you can use only "m","d","Y" for now).
 ```php
   $form->add('publication_date','pub. date','daterange')->format('d/m/Y', 'it');
 ```
