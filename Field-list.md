@@ -24,6 +24,10 @@ $edit->add('categories','Categories','checkboxgroup')
 ```php
    $form->add('body','Body', 'redactor'); 
 ```
+- file upload field, use move(path, [filename]) to change filename and destination  
+```php
+$edit->add('download','Attachment', 'file')->rule('mimes:pdf')->move('uploads/pdf/');
+```
 - image (file field with some image utils bundled using [intervention image](https://github.com/Intervention/image): preview, resize, crop, ...
 ```php
    $form->add('photo','Photo', 'image')->move('uploads/images/')->preview(80,80);
