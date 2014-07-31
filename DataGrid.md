@@ -1,6 +1,6 @@
 DataGrid extend DataSet to make data-grid output with few lines of fluent code.  
 It build a bootstrap striped table, with pagination at bottom and order-by links on table header.
-It support also  blade syntax inline. 
+It support also blade syntax inline, filters, closures... lot of funny things
 
 in a controller 
 
