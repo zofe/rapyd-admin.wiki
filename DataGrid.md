@@ -28,6 +28,7 @@ in a view you can just write
 
 datagrid support "filters" and closures, so to format cell values you can use
 ```php
+...
 $grid->add('body', 'Body')->filter('strip_tags|substr[0,20]');  //filters
 $grid->add('body|strip_tags|substr[0,20]','Body');  //inline filters
 $grid->add('ucfirst(substr( {{ $body }}, 0,100))', 'Body');  //inline blade
@@ -36,6 +37,7 @@ $grid->add('ucfirst(substr( {{ $body }}, 0,100))', 'Body');  //inline blade
 $grid->add('body', 'Body')->cell( function ($value) {
             return substr(strip_tags($value), 0, 20);
  });
+...
 ```
 
  styling a datagrid using style and attributes
