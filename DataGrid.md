@@ -38,7 +38,7 @@ $grid->add('body', 'Body')->cell( function ($value) {
  });
 ```
 
-styling a datagrid
+ styling a datagrid using style and attributes
 
 ```php
    ...
