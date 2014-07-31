@@ -26,7 +26,7 @@ in a view you can just write
   {{ $grid }}
 ```
 
-dg support "filters" and closures, so to format cell values you can use
+datagrid support "filters" and closures, so to format cell values you can use
 ```php
 $grid->add('body', 'Body')->filter('strip_tags|substr[0,20]');  //filters
 $grid->add('body|strip_tags|substr[0,20]','Body');  //inline filters
