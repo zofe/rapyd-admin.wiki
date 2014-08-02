@@ -21,4 +21,4 @@ _editing_
 
 - [Custom Form Layout](https://github.com/zofe/rapyd-laravel/wiki/Custom-Form-Layout)
 - [Creating Form Fields](https://github.com/zofe/rapyd-laravel/wiki/Creating-Fields)
-- Language customization 
+- Using your language (https://github.com/zofe/rapyd-laravel/wiki/Creating-a-language)
