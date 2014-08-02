@@ -4,5 +4,5 @@ https://github.com/zofe/rapyd-laravel/tree/master/src/lang
 (then make a pull request).
 
 Note: validation messages are a laravel stuff, you can find a lot of localization here:
-https://github.com/caouecs/Laravel4-lang
+https://github.com/caouecs/Laravel4-lang  
 (then you can add one or many language in your app/lang/ folder)
