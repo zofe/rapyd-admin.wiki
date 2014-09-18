@@ -29,6 +29,10 @@ It detect status by simple query string semantic:
   {{ $edit }}
 ```
 
+### adding fields
+
+By default a DataEdit is empty, without field. Ok you give a valid model source but DataEdit but it leave you to add fields you need,  check the [field list](https://github.com/zofe/rapyd-laravel/wiki/Field-list)
+
 ### buttons
 As you see you can append fields and links, while the "buttons" (save, undo, delete, etc..) and messages (like delete confirmation) are fully managed by dataedit.  
 
