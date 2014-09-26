@@ -4,7 +4,7 @@ It detect status by simple query string semantic:
 
 ```
   /dataedit/uri                     empty form    to CREATE new records
-  /dataedit/uri?show={record_id}    filled output to READ record (without form)
+  /dataedit/uri?show={record_id}    filled output to READ record 
   /dataedit/uri?modify={record_id}  filled form   to UPDATE a record
   /dataedit/uri?delete={record_id}  perform   record DELETE
   ...
