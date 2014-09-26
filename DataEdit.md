@@ -17,7 +17,7 @@ $edit->link("article/list","Articles", "TR")->back();
 $edit->add('title','Title', 'text')->rule('required');
 $edit->add('body','Body','textarea')->rule('required');
 $edit->add('download','Attachment', 'file')
-     ->rule('mime:pdf')
+     ->rule('mimes:pdf')
      ->move('uploads/pdf/');
 $edit->add('photo','Photo', 'image')
      ->rule('mimes:jpeg')
