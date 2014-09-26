@@ -32,8 +32,7 @@ $edit->addTextarea('body','Body')->rule('required');
 
 //you can also use smart syntax, ->{type}(... ): 
 $edit->textarea('title','Title'); 
-$edit->autocomplete('author.name','Author')
-     ->search(array('firstname','lastname'));
+$edit->autocomplete('author.name','Author')..
 
 return $edit->view('crud', compact('edit'));
 
