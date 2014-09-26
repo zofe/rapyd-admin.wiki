@@ -13,10 +13,12 @@ $form->add('title','Title', 'text'); //field name, label, type
 $form->add('body','Body', 'textarea')->rule('required'); //validation
    
 //some enhanced field (images, wysiwyg, autocomplete, etc..):
-$form->add('photo','Photo', 'image')->move('uploads/images/')->preview(80,80);
+$form->add('photo','Photo', 'image')
+     ->move('uploads/images/')
+     ->preview(80,80);
 $form->add('body','Body', 'redactor'); //wysiwyg editor
 $form->add('author.fullname','Author','autocomplete')
-        ->search(array('firstname','lastname'));
+      ->search(array('firstname','lastname'));
 $form->add('categories.name','Categories','tags'); //tags field
    
 //you can also use shorthand methods, add{Type}(...
@@ -25,7 +27,8 @@ $form->addTextarea('body','Body')->rule('required');
 
 //you can also use smart syntax, ->{type}(... ): 
 $form->textarea('title','Title'); 
-$form->autocomplete('author.name','Author');
+$form->autocomplete('author.name','Author')
+     ->search(array('firstname','lastname'));
 
 //can also support readonly 
 $form->addText('nickname','Nickname')->mode('readonly');
