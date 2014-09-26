@@ -11,16 +11,31 @@ It detect status by simple query string semantic:
 ```
 
 ```php
-   //simple crud for Article entity
-   $edit = DataEdit::source(new Article);
-   $edit->link("article/list","Articles", "TR")->back();
-   $edit->add('title','Title', 'text')->rule('required');
-   $edit->add('body','Body','textarea')->rule('required');
-   $edit->add('download','Attachment', 'file')->rule('mime:pdf')->move('uploads/pdf/');
-   $edit->add('photo','Photo', 'image')->rule('mimes:jpeg')->move('uploads/images/')->fit(320,240);
-   $edit->add('author.fullname','Author','autocomplete')->search(array('firstname','lastname'));
+//simple crud for Article entity
+$edit = DataEdit::source(new Article);
+$edit->link("article/list","Articles", "TR")->back();
+$edit->add('title','Title', 'text')->rule('required');
+$edit->add('body','Body','textarea')->rule('required');
+$edit->add('download','Attachment', 'file')
+     ->rule('mime:pdf')
+     ->move('uploads/pdf/');
+$edit->add('photo','Photo', 'image')
+     ->rule('mimes:jpeg')
+     ->move('uploads/images/')
+     ->fit(320,240);
+$edit->add('author.fullname','Author','autocomplete')
+     ->search(array('firstname','lastname'));
    
-   return $edit->view('crud', compact('edit'));
+//you can also use shorthand methods, add{Type}(...
+$edit->addText('title','Title'); //field name, label
+$edit->addTextarea('body','Body')->rule('required');
+
+//you can also use smart syntax, ->{type}(... ): 
+$edit->textarea('title','Title'); 
+$edit->autocomplete('author.name','Author')
+     ->search(array('firstname','lastname'));
+
+return $edit->view('crud', compact('edit'));
 
 ```
 
