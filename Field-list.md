@@ -1,4 +1,4 @@
-You can (must) add 
+You can (must) add fields to your DataGrid / DataFields  so:
 
 - text (input field) 
 ```php
