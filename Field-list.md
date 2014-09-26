@@ -1,4 +1,4 @@
-You can (must) add fields to your DataGrid / DataFields  so:
+You can (must) add fields to your DataEdit / DataForm  so:
 
 - text (input field) 
 ```php
