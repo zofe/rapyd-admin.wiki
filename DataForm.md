@@ -2,41 +2,45 @@ DataForm is a form builder, you can add fields, rules and buttons.
 It will build a bootstrap form, on submit it  will check rules and if validation pass it'll store new entity.  
 
 ```php
-   //start with empty form to create new Article
-   $form = DataForm::source(new Article);
+//start with empty form to create new Article
+$form = DataForm::source(new Article);
    
-   //or find a record to update some value
-   $form = DataForm::source(Article::find(1));
+//or find a record to update some value
+$form = DataForm::source(Article::find(1));
 
-   //add fields to the form
-   $form->add('title','Title', 'text'); //field name, label, type
-   $form->add('body','Body', 'textarea')->rule('required'); //validation
+//add fields to the form
+$form->add('title','Title', 'text'); //field name, label, type
+$form->add('body','Body', 'textarea')->rule('required'); //validation
    
-   //some enhanced field (images, wysiwyg, autocomplete, etc..):
-   $form->add('photo','Photo', 'image')->move('uploads/images/')->preview(80,80);
-   $form->add('body','Body', 'redactor'); //wysiwyg editor
-   $form->add('author.fullname','Author','autocomplete')
+//some enhanced field (images, wysiwyg, autocomplete, etc..):
+$form->add('photo','Photo', 'image')->move('uploads/images/')->preview(80,80);
+$form->add('body','Body', 'redactor'); //wysiwyg editor
+$form->add('author.fullname','Author','autocomplete')
         ->search(array('firstname','lastname'));
-   $form->add('categories.name','Categories','tags'); //tags field
+$form->add('categories.name','Categories','tags'); //tags field
    
-   //you can also use shorthand methods, add{Type}(...
-   $form->addText('title','Title'); //field name, label
-   $form->addTextarea('body','Body')->rule('required');
+//you can also use shorthand methods, add{Type}(...
+$form->addText('title','Title'); //field name, label
+$form->addTextarea('body','Body')->rule('required');
 
-    //can also support readonly 
-   $form->addText('nickname','Nickname')->mode('readonly');
+//you can also use smart syntax, ->{type}(... ): 
+$form->textarea('title','Title'); 
+$form->autocomplete('author.name','Author');
 
-   //then a submit button
-   $form->submit('Save');
+//can also support readonly 
+$form->addText('nickname','Nickname')->mode('readonly');
 
-   //at the end you can use closure to add stuffs or redirect after save
-   $form->saved(function() use ($form)
-   {
-        $form->message("ok record saved");
-        $form->link("/another/url","Next Step");
-   });
+//then a submit button
+$form->submit('Save');
 
-   View::make('article', compact('form'))
+//at the end you can use closure to add stuffs or redirect after save
+$form->saved(function() use ($form)
+{
+    $form->message("ok record saved");
+    $form->link("/another/url","Next Step");
+});
+
+View::make('article', compact('form'))
 ```
 
 ```php
