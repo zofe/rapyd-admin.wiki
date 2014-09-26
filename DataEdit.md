@@ -27,7 +27,7 @@ $edit->add('author.fullname','Author','autocomplete')
      ->search(array('firstname','lastname'));
    
 //you can also use shorthand methods, add{Type}(...
-$edit->addText('title','Title'); //field name, label
+$edit->addText('title','Title'); 
 $edit->addTextarea('body','Body')->rule('required');
 
 //you can also use smart syntax, ->{type}(... ): 
