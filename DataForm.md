@@ -55,6 +55,11 @@ return $form->view('article', compact('form'));
 
  note: DataForm can also work without entity, just as Form builder, use __DataForm::create()__ instead of DataForm::source in this case..
  
+### customize field position
+
+you can group fields, change position  etc.. directly in the view:
+https://github.com/zofe/rapyd-laravel/wiki/Custom-Form-Layout
+
 ### redirect on success
 
 note: if you need a _redirect_ you should use $form->view method instead View::make.
