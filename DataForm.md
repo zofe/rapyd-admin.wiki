@@ -43,7 +43,9 @@ $form->saved(function() use ($form)
     $form->link("/another/url","Next Step");
 });
 
-View::make('article', compact('form'))
+return View::make('article', compact('form'));
+//or 
+return $form->view('article', compact('form'));
 ```
 
 ```php
@@ -53,3 +55,6 @@ View::make('article', compact('form'))
 
  note: DataForm can also work without entity, just as Form builder, use __DataForm::create()__ instead of DataForm::source in this case..
  
+### redirect on success
+
+note: if you need a _redirect_ you should use $form->view method instead View::make.
