@@ -17,6 +17,8 @@ There is not only {{ $form }} to show a form, if you need to customize something
         
             Title:  {{ $form->field('title') }}<br /> 
             Body:  {{ $form->field('body') }}
+
+           {{ $form->render('author') }} 
             ...
             
         @endif
@@ -31,9 +33,11 @@ There is not only {{ $form }} to show a form, if you need to customize something
 | $form->message                 | show if present a succes/confirmation message               |
 | $form->fields                  | array of fields  (to do a @foreach)                         |
 | $form->field('fieldname')      | field instance, used without property it show field output  |
+| $form->render('fieldname')     | build entire field in a single call (label, field, errors)  |
 | $form->error                   | error string containing all errors                          |
 | ..field('fieldname')->messages | array of error messages for current field                   |
 | ..field('fieldname')->message  | string with all error messages for current field            |
+| ..field('fieldname')->has_error| bool, true if field is not valid for current rule           |
 |                                |                                                             |
 | $form->open                    |  form open (it's contained in "header")                     |
 | $form->close                   |  form close (it's contained in "footer")                    |
