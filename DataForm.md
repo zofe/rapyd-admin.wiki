@@ -11,25 +11,35 @@ $form = DataForm::source(Article::find(1));
 //add fields to the form
 $form->add('title','Title', 'text'); //field name, label, type
 $form->add('body','Body', 'textarea')->rule('required'); //validation
-   
-//some enhanced field (images, wysiwyg, autocomplete, etc..):
+$form->set('user', Auth::user()-id); //passing values  
+
+## some enhanced field (images, wysiwyg, autocomplete, etc..):
+//image upload
 $form->add('photo','Photo', 'image')
      ->move('uploads/images/')
      ->preview(80,80);
-$form->add('body','Body', 'redactor'); //wysiwyg editor
+
+//wysiwyg editor
+$form->add('body','Body', 'redactor'); 
+
+//autocomplete (on related belongsTo field)
 $form->add('author.fullname','Author','autocomplete')
       ->search(array('firstname','lastname'));
-$form->add('categories.name','Categories','tags'); //tags field
+
+//multiple autocomplete (on related belongsTo field)
+$form->add('categories.name','Categories','tags'); 
    
 //you can also use smart syntax, ->{type}(... ): 
 $form->textarea('title','Title'); 
-$form->autocomplete('author.name','Author')
-     ->search(array('firstname','lastname'));
+$form->autocomplete('author.name','Author')..
 
 //can also support readonly 
 $form->text('nickname','Nickname')->mode('readonly');
 
-//then a submit button
+//or passing values to model without output
+$form->set('user_id', Auth::user()->id);
+
+//submit button
 $form->submit('Save');
 
 //at the end you can use closure to add stuffs or redirect after save
