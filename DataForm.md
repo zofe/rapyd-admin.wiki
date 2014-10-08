@@ -11,7 +11,12 @@ $form = DataForm::source(Article::find(1));
 //add fields to the form
 $form->add('title','Title', 'text'); //field name, label, type
 $form->add('body','Body', 'textarea')->rule('required'); //validation
-$form->set('user', Auth::user()-id); //passing values  
+  
+//can also support readonly 
+$form->text('nickname','Nickname')->mode('readonly');
+
+//or passing values to model without output
+$form->set('user_id', Auth::user()->id);
 
 ## some enhanced field (images, wysiwyg, autocomplete, etc..):
 //image upload
@@ -33,11 +38,7 @@ $form->add('categories.name','Categories','tags');
 $form->textarea('title','Title'); 
 $form->autocomplete('author.name','Author')..
 
-//can also support readonly 
-$form->text('nickname','Nickname')->mode('readonly');
 
-//or passing values to model without output
-$form->set('user_id', Auth::user()->id);
 
 //submit button
 $form->submit('Save');
