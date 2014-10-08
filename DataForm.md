@@ -53,8 +53,22 @@ return $form->view('article', compact('form'));
   {{ $form }}
 ```
 
- note: DataForm can also work without entity, just as Form builder, use __DataForm::create()__ instead of DataForm::source in this case..
- 
+ note: DataForm can also work without entity, just as Form builder, use __DataForm::create()__ instead of DataForm::source in this case:
+
+```php
+$form = DataForm::create();
+$form->text('title','Title'); 
+$form->textarea('body','Body')->rule('required');
+$form->submit('Save');
+
+$form->passed(function() use ($form)
+{
+    dd(Input::all());
+});
+
+return View::make('article', compact('form'));
+```
+
 ### customize field position
 
 you can group fields, change position  etc.. directly in the view:
