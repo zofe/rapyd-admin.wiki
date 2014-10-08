@@ -21,17 +21,13 @@ $form->add('author.fullname','Author','autocomplete')
       ->search(array('firstname','lastname'));
 $form->add('categories.name','Categories','tags'); //tags field
    
-//you can also use shorthand methods, add{Type}(...
-$form->addText('title','Title'); //field name, label
-$form->addTextarea('body','Body')->rule('required');
-
 //you can also use smart syntax, ->{type}(... ): 
 $form->textarea('title','Title'); 
 $form->autocomplete('author.name','Author')
      ->search(array('firstname','lastname'));
 
 //can also support readonly 
-$form->addText('nickname','Nickname')->mode('readonly');
+$form->text('nickname','Nickname')->mode('readonly');
 
 //then a submit button
 $form->submit('Save');
