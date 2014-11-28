@@ -55,12 +55,12 @@ $edit->add('download','Attachment', 'file')->rule('mimes:pdf')->move('uploads/pd
 - date:  simple date field (https://github.com/eternicode/bootstrap-datepicker/) 
 it support many locale (ie: 'it','en','de' [complete list](https://github.com/eternicode/bootstrap-datepicker/tree/master/js/locales)), and some format (ie: 'm/d/Y', 'd.m.Y', etc. you can use only "m","d","Y" for now).
 ```php
-$form->add('publication_date','pub. date','daterange')->format('d/m/Y', 'it');
+$form->add('publication_date','pub.date','date')->format('d/m/Y', 'it');
 ```
 - daterange:  two date field that works together to make a WHERE BETWEEN,  to be used on filters.
 it support some local & format like date field
 ```php
-$filter->add('publication_date','pub. date','daterange')->format('d/m/Y', 'it');
+$filter->add('publication_date','pub.date','daterange')->format('d/m/Y', 'it');
 ```
 
 - auto:  a simple way to pass values to your model without output,  you must use insertValue() and/or updateValue() 
