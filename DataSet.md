@@ -1,5 +1,5 @@
 DataSet can paginate results starting from query, eloquent collection or multidimensional array.  
-It add the ability to order result and keep persistence of all params in query string.
+It adds the ability to order result and keep persistence of all params in query string.
 
 i.e.:
 ```
