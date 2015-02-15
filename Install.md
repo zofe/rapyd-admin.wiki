@@ -1,9 +1,8 @@
-## Install in Laravel 4.1 & 4.2
-
+## Install in Laravel 4.* and 5.0
 
 To `composer.json` add:  
-`"zofe/rapyd": "1.3.*"` for both, not frequently updated (should be stable)  
-`"zofe/rapyd": "dev-master"` for both, with latest stuffs (may be unstable)  
+`"zofe/rapyd": "1.3.*"` for Laravel 4 
+`"zofe/rapyd": "2.0.*"` for Laravel 5 
 
 
 In `app/config/app.php` add:  
@@ -12,38 +11,34 @@ In `app/config/app.php` add:
 then run: `$ composer update zofe/rapyd`.
 
 
-## Publish & override configuration (optional)
+## Publish & override configuration and assets
 
 You can quickly publish the configuration file (to override something) 
 by running the following Artisan command.  
 
-    $ php artisan config:publish zofe/rapyd
+Laravel 4
 
-## Publish & integrate assets (needed)
-
-
-You need to publish the assets from this package.
-
+    $ php artisan config:publish zofe/rapyd  
     $ php artisan asset:publish zofe/rapyd
 
-Note: The public assets can change overtime (because of upstream changes), it is recommended to re-publish them after update.  
-Alternatively you can add the publish command in composer.json.
 
-    "post-update-cmd": [
-        "php artisan asset:publish zofe/rapyd"
-    ],
+Laravel 5
 
+    $ php artisan vendor:publish  
+    
 
 You need also to add this to your views, to let rapyd add runtime assets:
 
 ```html
 <head>
-  ...
-    <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
-    <script src="http://code.jquery.com/jquery-1.10.1.min.js"></script>
-    <script src="//netdna.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+...
+<link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
+<script src="http://code.jquery.com/jquery-1.10.1.min.js"></script>
+<script src="//netdna.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
 
-   {{ Rapyd::head() }}
+{{ Rapyd::head() }}  for L4   
+{!! Rapyd::head() !!}  for L5
+
 </head>
 ```
 note: widget output is in standard with __Boostrap 3+__, and some widget need support of __JQuery 1.9+__
@@ -55,13 +50,15 @@ you can do this with:
 ```html
 <head>
   ...
-    <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
-   {{ Rapyd::styles() }}
+<link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
+{!! Rapyd::styles() !!} 
 </head>
 ....
 
     <script src="http://code.jquery.com/jquery-1.10.1.min.js"></script>
     <script src="//netdna.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
-   {{ Rapyd::scripts() }}
+   {!! Rapyd::scripts() !!}
 </body>
 ```
+
+
