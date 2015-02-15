@@ -1,8 +1,8 @@
-DataGrid extends DataSet to make data-grid output with few lines of fluent code.  
-It build a bootstrap striped table, with pagination at bottom and order-by links on table header.
-It support also blade syntax inline, filters, closures... lot of funny things
+DataGrid extends DataSet in order to make data-grid output with few lines of fluent code.  
+It builds a bootstrap striped table, with pagination at bottom and order-by links on table header.
+It also supports blade syntax inline, filters, closures... lot of funny things
 
-in a controller 
+in a controller: 
 
 ```php
    $grid = DataGrid::source(Article::with('author'));  //same source types of DataSet
@@ -26,7 +26,7 @@ in a view you can just write:
   {{ $grid }}
 ```
 
-datagrid support "filters" and closures, so to format cell values you can use
+datagrid support "filters" and closures, so to format cell values you can use:
 ```php
 ...
 $grid->add('body', 'Body')->filter('strip_tags|substr[0,20]');  //filters
@@ -40,7 +40,7 @@ $grid->add('body', 'Body')->cell( function ($value) {
 ...
 ```
 
- styling a datagrid using style and attributes
+ styling a datagrid using style and attributes:
 
 ```php
    ...
