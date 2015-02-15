@@ -57,7 +57,7 @@ $grid->add('body', 'Body')->cell( function ($value) {
     ...
 ```
 
-datagrid supports also csv output, so it can be used as "report" tool.
+datagrid also supports csv output, so datagrid can be used as "report" tool.
 
 ```php
    ...
