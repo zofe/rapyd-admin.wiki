@@ -10,7 +10,7 @@ $edit->add('parent_id', '', 'hidden')->insertValue($parent_id);
 $edit->add('updated', '', 'hidden')->updateValue(date());
 
 //set a value directly on model without using output
-$edit->add('parent_id', '', 'auto')->insertValue($parent_id);
+$edit->add('parent_id', '', 'auto')->insertValue($parent_id);  //or
 $edit->set('parent_id', $parent_id);
 ```
 
