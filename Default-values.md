@@ -11,4 +11,8 @@ $edit->add('updated', '', 'hidden')->updateValue(date());
 
 //default values for auto fields
 $edit->add('parent_id', '', 'auto')->insertValue($parent_id);
+
+//set a value directly on model without using output
+$edit->set('parent_id', $parent_id, $insert = true, $update = true)
 ```
+
