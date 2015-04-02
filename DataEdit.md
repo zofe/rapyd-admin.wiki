@@ -43,8 +43,13 @@ return $edit->view('crud', compact('edit'));
   {{ $edit }}
 ```
 
+### routing only a dataedit
+You can use "implicit controllers" http://laravel.com/docs/5.0/controllers but you can also route single dataedit using:
+```php
+Route::any('/order/edit', 'MyController@edit');
+//note "any" is needed because  dataedit manage "get","post","patch" and "delete" http methods
+```
 ### adding fields
-
 By default a DataEdit is empty, without fields. Ok you give a valid model source but it leave you to add only fields you need, check the [field list](https://github.com/zofe/rapyd-laravel/wiki/Field-list)
 
 ### buttons
