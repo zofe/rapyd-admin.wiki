@@ -5,7 +5,7 @@ To `composer.json` add:
 `"zofe/rapyd": "2.0.*"` for Laravel 5 
 
 
-In `app/config/app.php` add:  
+In `app/config/app.php` (Laravel 4) or `config/app.php` (Laravel 5) add:  
 `'Zofe\Rapyd\RapydServiceProvider',`
 
 then run: `$ composer update zofe/rapyd`.
