@@ -51,7 +51,15 @@ to be more in "standard"  with other widgets:
 ```php
    $set = DataSet::source(Article::with('author'));
    $set->paginate(10);
+   $set->addOrderBy(['title','id']);
+   $set->orderBy('title','asc');
    $set->build();
    
    View::make('articles', compact('set'))
 ```
+
+the code you see will build an eloquent collection:
+- of articles with relation of author
+- will be paginated a 10 row per page
+- will accept orderby 'title' and order by 'id' (through ?ord={field})
+- will order by default by title ascending
