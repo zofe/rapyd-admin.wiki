@@ -27,7 +27,8 @@ If you don't know how to setup a custom Namespace in Laravel this is a mini how-
 
 in this last folder put your fields:
 ```php
-<?php namespace Yourname\Field;
+<?php namespace App\Yourname\Field;
+
 use Illuminate\Support\Facades\Form;
 use Zofe\Rapyd\Rapyd;
 use Zofe\Rapyd\DataForm\Field\Field;
@@ -35,7 +36,7 @@ use Zofe\Rapyd\DataForm\Field\Field;
 class Myfield extends Field {
 ....
 ```
-- in your main (laravel) composer.json add this declaration:
+- if you're on Laravel 4 you must add the namespace in composer.json add this declaration:
 ```json
 "autoload": {
     "psr-0": {
@@ -50,7 +51,7 @@ php artisan dump-autoload
 ```
 - then you should be able to use your own fields:
 ```php
-$form->add('customfield','Asdasd','Yourname\Field\Myfield');
+$form->add('customfield','Asdasd','App\Yourname\Field\Myfield');
 ```
 
 obviously if you need to include js/css assets you can put it on a /public/yourname/ folder then referencing in your field using:
