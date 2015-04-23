@@ -64,7 +64,7 @@ and add a psr-0 declaration in your composer.json :
     }
 },
 ```
-then a use the correct namespace
+then a use the correct namespace for L4
 ```
 $form->add('customfield','Asdasd','Yourname\Field\Myfield');
 ```
