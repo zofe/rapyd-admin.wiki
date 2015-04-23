@@ -1,8 +1,8 @@
 ### Creating Fields
 
-To use your custom field on DataForm/DataEdit you need to specify the class namespace
+To use your custom field on DataForm/DataEdit you need to specify the class namespace, i.e.:
 ```php
-$form->add('hexcolor','Color','MyNameSpace\Fields\Colorpicker');
+$form->add('hexcolor','Color','App\Yourname\Fields\Colorpicker');
 ```
 This class:
 - must extend **\Zofe\Rapyd\DataForm\Field\Field**
@@ -36,14 +36,7 @@ use Zofe\Rapyd\DataForm\Field\Field;
 class Myfield extends Field {
 ....
 ```
-- if you're on Laravel 4 you must add the namespace in composer.json add this declaration:
-```json
-"autoload": {
-    "psr-0": {
-           "Yourname": "app/"
-    }
-},
-```
+
 - then you must regenerate autoload by 
 ```sh
 composer dump-autoload
@@ -58,4 +51,22 @@ obviously if you need to include js/css assets you can put it on a /public/yourn
 ```php
 Rapyd::js('yourname/myfield.min.js');
 Rapyd::css('yourname/myfield.css');
+```
+
+
+NOTE for L4: 
+if you're on Laravel 4 use a different namespace: `namespace Yourname\Field`
+and add a psr-0 declaration for your namespace
+<?php 
+you must add the namespace in composer.json add this declaration:
+```json
+"autoload": {
+    "psr-0": {
+           "Yourname": "app/"
+    }
+},
+```
+then a use the correct namespace
+```
+$form->add('customfield','Asdasd','Yourname\Field\Myfield');
 ```
