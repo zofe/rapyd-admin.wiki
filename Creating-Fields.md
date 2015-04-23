@@ -54,7 +54,7 @@ Rapyd::css('yourname/myfield.css');
 ```
 
 
-## NOTE for L4: 
+#### NOTE for L4: 
 if you're on Laravel 4 use a different namespace: `namespace Yourname\Field`
 and add a psr-0 declaration for your namespace
 <?php 
