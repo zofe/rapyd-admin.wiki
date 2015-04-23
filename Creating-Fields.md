@@ -55,11 +55,8 @@ Rapyd::css('yourname/myfield.css');
 
 
 #### NOTE for L4: 
-if you're on Laravel 4 use a different namespace:  
-`namespace Yourname\Field`
-and add a psr-0 declaration
-<?php 
-you must add the namespace in composer.json add this declaration:
+if you're on Laravel 4 use a different namespace: `namespace Yourname\Field`
+and add a psr-0 declaration in your composer.json :
 ```json
 "autoload": {
     "psr-0": {
