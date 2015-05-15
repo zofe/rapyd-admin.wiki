@@ -13,9 +13,10 @@ This class:
  
 A bit of words for getValue() getNewValue():
 
-the first is used to fill $this->value and the second to fill $this->new_value
-by default $this->value is filled by the value stored in the db (if any)
-by default $this->new_value will be the new value to save/process (from user input)
+- the first is used to fill $this->value and the second to fill $this->new_value
+- by default $this->value is filled by the value stored in the db (if any)
+- by default $this->new_value will be the new value to save/process (from user input)
+
 So, wen we need to "reformat" user input we can overwrite getNewValue(), instead if we need to format db value to show a human readable value we can overwrite getValue().
 
 Most of time if field is "simple" (doesn't require transformations) you need only to override build().
