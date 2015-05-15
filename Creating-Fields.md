@@ -9,8 +9,14 @@ This class:
 - this class must have at least a property "type" for example $type = 'colorpicker';
 - in this class you should override _build()_ method  to fill _$this->output_   based on  field 'status'
 (field status is a property that dataform share with fields,  it can be: "show,create,modify, hidden")
-- you can override (if needed): _getValue()_ and _getNewValue()_ to fill _$this->value_  and _$this->new_value_  
-by default _$this->value_  is filled by the value stored in the db  and _$this->new_value_ will be the new value on save (is a little more complicated but you get the idea).
+- you can override (if needed): _getValue()_ and _getNewValue()_ to format stored value or process user input.
+ 
+A bit of words for getValue() getNewValue():
+
+the first is used to fill $this->value and the second to fill $this->new_value
+by default $this->value is filled by the value stored in the db (if any)
+by default $this->new_value will be the new value to save/process (from user input)
+So, wen we need to "reformat" user input we can overwrite getNewValue(), instead if we need to format db value to show a human readable value we can overwrite getValue().
 
 Most of time if field is "simple" (doesn't require transformations) you need only to override build().
 Like this one:
