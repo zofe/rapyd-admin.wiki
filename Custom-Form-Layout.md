@@ -15,10 +15,14 @@ There is not only {{ $form }} to show a form, if you need to customize something
 
         @if(!$form->message)
         
-            Title:  {{ $form->field('title') }}<br /> 
-            Body:  {{ $form->field('body') }}
-
-           {{ $form->render('author') }} 
+           <div class="row">
+                <div class="col-sm-4">
+                     {!! $form->render('title') !!}
+                </div>
+                <div class="col-sm-8">
+                    {!! $form->render('body') !!}
+                </div>
+            </div> 
             ...
             
         @endif
