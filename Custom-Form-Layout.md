@@ -9,9 +9,9 @@ There is not only {{ $form }} to show a form, if you need to customize something
  
 ```php
    #article.blade.php
-    {{ $form->header }}
+    {!! $form->header !!}
 
-        {{ $form->message }} <br />
+        {!! $form->message !!} <br />
 
         @if(!$form->message)
         
@@ -27,7 +27,7 @@ There is not only {{ $form }} to show a form, if you need to customize something
             
         @endif
 
-    {{ $form->footer }}
+    {!! $form->footer !!}
 ```
 
 | Attribute or method             | Output or content                                          |
