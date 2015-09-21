@@ -3,10 +3,10 @@ It will build a bootstrap form, on submit it  will check rules and if validation
 
 ```php
 //start with empty form to create new Article
-$form = DataForm::source(new Article);
+$form = \DataForm::source(new Article);
    
 //or find a record to update some value
-$form = DataForm::source(Article::find(1));
+$form = \DataForm::source(Article::find(1));
 
 //add fields to the form
 $form->add('title','Title', 'text'); //field name, label, type
@@ -50,30 +50,30 @@ $form->saved(function() use ($form)
     $form->link("/another/url","Next Step");
 });
 
-return View::make('article', compact('form'));
+return view('article', compact('form'));
 //or 
 return $form->view('article', compact('form'));
 ```
 
 ```php
    #article.blade.php
-  {{ $form }}
+  {!! $form !!}
 ```
 
  note: DataForm can also work without entity, just as Form builder, use __DataForm::create()__ instead of DataForm::source in this case:
 
 ```php
-$form = DataForm::create();
+$form = \DataForm::create();
 $form->text('title','Title'); 
 $form->textarea('body','Body')->rule('required');
 $form->submit('Save');
 
 $form->passed(function() use ($form)
 {
-    dd(Input::all());
+    dd(\Input::all());
 });
 
-return View::make('article', compact('form'));
+return view('article', compact('form'));
 ```
 
 ### customize field position
