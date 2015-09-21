@@ -1,31 +1,26 @@
-## Install in Laravel 4.* and 5.0
+## Install in Laravel 5.1, 5.0, 4.*
 
-To `composer.json` add:  
-`"zofe/rapyd": "1.3.*"` for Laravel 4 
-`"zofe/rapyd": "2.0.*"` for Laravel 5 
-
-
-In `app/config/app.php` (Laravel 4) or `config/app.php` (Laravel 5) add:  
-`'Zofe\Rapyd\RapydServiceProvider',`
-
-then run: `$ composer update zofe/rapyd`.
+1. To `composer.json` add:  
+`"zofe/rapyd": "2.1.*"` for Laravel 5.1  
+`"zofe/rapyd": "2.0.*"` for Laravel 5.0  
+`"zofe/rapyd": "1.3.*"` for Laravel 4.*  
 
 
-## Publish & override configuration and assets
-
-You can quickly publish the configuration file (to override something) 
-by running the following Artisan command.  
-
-Laravel 4
-
-    $ php artisan config:publish zofe/rapyd  
-    $ php artisan asset:publish zofe/rapyd
+2. run `$ composer update zofe/rapyd`
 
 
-Laravel 5
+3. add this in the "provider" array on your config/app.php:  
+ `Zofe\Rapyd\RapydServiceProvider::class,`  
+  or for < 5.1  
+ `'Zofe\Rapyd\RapydServiceProvider',`
 
-    $ php artisan vendor:publish  
-    
+
+4. then publish assets:  
+ `$ php artisan vendor:publish`  
+  or for < 5.0  
+ `$ php artisan asset:publish zofe/rapyd`  
+ `$ php artisan config:publish zofe/rapyd`
+
 
 You need also to add this to your views, to let rapyd add runtime assets:
 
@@ -36,8 +31,9 @@ You need also to add this to your views, to let rapyd add runtime assets:
 <script src="http://code.jquery.com/jquery-1.10.1.min.js"></script>
 <script src="//netdna.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
 
+{!! Rapyd::head() !!} or  
 {{ Rapyd::head() }}  for L4   
-{!! Rapyd::head() !!}  for L5
+
 
 </head>
 ```
