@@ -3,7 +3,7 @@ There is not only {{ $form }} to show a form, if you need to customize something
  ```php
      ...
      $form->build();
-     View::make('article', compact('form'))
+     view('article', compact('form'))
  ```
  then in the view you can use something like this:
  
