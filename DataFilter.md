@@ -3,23 +3,23 @@ It should be used in conjunction with a DataSet or DataGrid to filter results.
 
 
 ```php
-   $filter = DataFilter::source(new Article);
+   $filter = \DataFilter::source(new Article);
    $filter->attributes(array('class'=>'form-inline'));
    $filter->add('title','Title', 'text');
    $filter->submit('search');
    $filter->reset('reset');
    
-   $grid = DataGrid::source($filter);
+   $grid = \DataGrid::source($filter);
    $grid->add('nome','Title', true);
    $grid->add('{{ substr($body,0,20) }}...','Body');
    $grid->paginate(10);
 
-   View::make('articles', compact('filter', 'grid'))
+   view('articles', compact('filter', 'grid'))
 ```
 ```php
    # articles.blade
-   {{ $filter }}
-   {{ $grid }}
+   {!! $filter !!}
+   {!! $grid !!}
 ```
 
 Since DataFilter use GET method, it's trivial to make filter-links:
