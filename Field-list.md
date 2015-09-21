@@ -15,7 +15,7 @@ $edit->add('public','Public','checkbox');
 - checkboxgroup (checkbox list), usually using relation.fieldname to store values in a pivot table, for a belongsTo relation
 ```php
 $edit->add('categories','Categories','checkboxgroup')
-     ->options(Category::lists("name", "category_id"));
+     ->options(Category::lists("name", "category_id")->all());
 ```
 - radiogroup, as checkboxgroup you can use option, options() to fill values
 ```php
