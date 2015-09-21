@@ -12,7 +12,7 @@ It detect status by simple query string semantic:
 
 ```php
 //simple crud for Article entity
-$edit = DataEdit::source(new Article);
+$edit = \DataEdit::source(new Article);
 $edit->link("article/list","Articles", "TR")->back();
 $edit->add('title','Title', 'text')->rule('required');
 $edit->add('body','Body','textarea')->rule('required');
@@ -40,7 +40,7 @@ return $edit->view('crud', compact('edit'));
 
 ```php
    #crud.blade.php
-  {{ $edit }}
+  {!! $edit !!}
 ```
 
 ### routing only a dataedit
