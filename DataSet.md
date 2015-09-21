@@ -11,18 +11,18 @@ in a controller
 
 ```php
    //using table name
-   $dataset = DataSet::source("tablename")->paginate(10)->getSet();
+   $dataset = \DataSet::source("tablename")->paginate(10)->getSet();
 
    //or using query
-   $dataset = DataSet::source(DB::table('users')->select('name', 'email'))
+   $dataset = \DataSet::source(DB::table('users')->select('name', 'email'))
                       ->paginate(10)->getSet();
 
    //or using eloquent model or eloquent builder 
-   $dataset = DataSet::source(new Article)->paginate(10)->getSet();
-   $dataset = DataSet::source(Article::with('author'))->paginate(10)->getSet();
+   $dataset = \DataSet::source(new Article)->paginate(10)->getSet();
+   $dataset = \DataSet::source(Article::with('author'))->paginate(10)->getSet();
 
    //or using array
-   $dataset = DataSet::source($multidimensional_array)->paginate(10)->getSet();
+   $dataset = \DataSet::source($multidimensional_array)->paginate(10)->getSet();
 ```
 
 in a view you can use
@@ -49,13 +49,13 @@ however I suggest you this alternative syntax
 to be more in "standard"  with other widgets:
 
 ```php
-   $set = DataSet::source(Article::with('author'));
+   $set = \DataSet::source(Article::with('author'));
    $set->paginate(10);
    $set->addOrderBy(['title','id']);
    $set->orderBy('title','asc');
    $set->build();
    
-   View::make('articles', compact('set'))
+   view('articles', compact('set'))
 ```
 
 the code you see will build an eloquent collection:
