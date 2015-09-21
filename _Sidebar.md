@@ -1,7 +1,7 @@
 # Install
 
 - [Laravel 4 & 5](https://github.com/zofe/rapyd-laravel/wiki/Install)
-- [Publish Config and Assets](https://github.com/zofe/rapyd-laravel/wiki/Install#publish--override-configuration-and-assets)
+
 
 # Widgets
 _presentation_
