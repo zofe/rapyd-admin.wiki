@@ -5,7 +5,7 @@ It also supports blade syntax inline, filters, closures... lot of funny things
 in a controller: 
 
 ```php
-   $grid = DataGrid::source(Article::with('author'));  //same source types of DataSet
+   $grid = \DataGrid::source(Article::with('author'));  //same source types of DataSet
    
    $grid->add('title','Title', true); //field name, label, sortable
    $grid->add('author.firstname','Body'); //relation.fieldname 
@@ -15,7 +15,7 @@ in a controller:
    $grid->orderBy('article_id','desc'); //default orderby
    $grid->paginate(10); //pagination
 
-   View::make('articles', compact('grid'))
+   view('articles', compact('grid'))
 
 ```
 
@@ -23,7 +23,7 @@ in a view you can just write:
 
 ```php
   #articles.blade.php
-  {{ $grid }}
+  {!! $grid !!}
 ```
 
 datagrid support "filters" and closures, so to format cell values you can use:
