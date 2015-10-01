@@ -44,7 +44,7 @@ return $edit->view('crud', compact('edit'));
 ```
 
 ### routing only a dataedit
-You can use "implicit controllers" http://laravel.com/docs/5.0/controllers  
+You can use "implicit controllers" http://laravel.com/docs/5.1/controllers#implicit-controllers  
 but you can also route single dataedit using:
 ```php
 Route::any('/something/edit', 'SomethingController@edit');
