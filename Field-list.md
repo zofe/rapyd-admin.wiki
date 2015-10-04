@@ -37,7 +37,15 @@ $edit->add('download','Attachment', 'file')->rule('mimes:pdf')->move('uploads/pd
 - image (file field with some image utils bundled using [intervention image](https://github.com/Intervention/image): preview, resize, crop, ...
 ```php
  $form->add('photo','Photo', 'image')->move('uploads/images/')->preview(80,80);
+ $form->add('photo','Photo', 'image')->move('uploads/demo/')->image(function ($image) {
+ // $image is an instance of \Intervention\Image\ImageManagerStatic 
+ // with uploaded image, you can do additional stuff (like multiple copy at different ratio or crop dimensions)
+
+})->preview(120,80);
 ```
+
+
+
 - autocomplete (input field with autocomplete feature using [twitter typeahead](https://twitter.github.io/typeahead.js/) and ajax features  using relation.fieldname and search() method
 ```php
  $form->add('author.fullname','Author','autocomplete')
