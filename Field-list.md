@@ -39,7 +39,8 @@ $edit->add('download','Attachment', 'file')->rule('mimes:pdf')->move('uploads/pd
  $form->add('photo','Photo', 'image')->move('uploads/images/')->preview(80,80);
  $form->add('photo','Photo', 'image')->move('uploads/demo/')->image(function ($image) {
  // $image is an instance of \Intervention\Image\ImageManagerStatic 
- // with uploaded image, you can do additional stuff (like multiple copy at different ratio or crop dimensions)
+ // with uploaded image, you can do additional stuff 
+ //(like multiple copy at different ratio or crop dimensions)
 
 })->preview(120,80);
 ```
