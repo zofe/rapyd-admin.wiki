@@ -32,12 +32,16 @@ $form->add('body','Body', 'textarea')->rule('required'); //validation
 ```
 - file upload field, use move(path, [filename]) to change filename and destination  
 ```php
-$edit->add('download','Attachment', 'file')->rule('mimes:pdf')->move('uploads/pdf/');
+$edit->add('download','Attachment', 'file')
+     ->rule('mimes:pdf')
+     ->move('uploads/pdf/');
 ```
 - image (file field with some image utils bundled using [intervention image](https://github.com/Intervention/image): preview, resize, crop, ...
 ```php
  $form->add('photo','Photo', 'image')->move('uploads/images/')->preview(80,80);
- $form->add('photo','Photo', 'image')->move('uploads/demo/')->image(function ($image) {
+ $form->add('photo','Photo', 'image')
+      ->move('uploads/demo/')
+      ->image(function ($image) {
  // $image is an instance of \Intervention\Image\ImageManagerStatic 
  // with uploaded image, you can do additional stuff 
  //(like multiple copy at different ratio or crop dimensions)
