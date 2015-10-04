@@ -38,7 +38,9 @@ $form->add('categories.name','Categories','tags');
 $form->textarea('title','Title'); 
 $form->autocomplete('author.name','Author')..
 
-
+//change form orientation
+//by default DataForm and DataEdit are horizontal, DataFilter is inline
+$form->attributes(['class'=>'form-inline']);
 
 //submit button
 $form->submit('Save');
