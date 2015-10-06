@@ -81,3 +81,17 @@ $filter->add('publication_date','pub.date','daterange')->format('d/m/Y', 'it');
 $filter->add('myfield','','auto')->insertValue('myvalue');
 $filter->add('anotherfield','','auto')->updateValue('anothervalue');
 ```
+
+- iframe: a simple way to embed an iframe (useful on nested cruds, for example master-detail) 
+it also resize on the fly the iframe to fit the content output
+```php
+$edit->add('images','','iframe')->src('/admin/articles/images');
+```
+
+- container: a simple way to embed custom or related data
+as you seen in datagrid columns there is a dataform field that supports blade syntax or blade views:
+```php
+$edit->add('author','Author','container')->content('edited by: {{ $model->author->fullname }}');
+$edit->add('author','Author','container')->view('articles.author_card'); //blade view file path 
+
+```
