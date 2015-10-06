@@ -91,7 +91,10 @@ $edit->add('images','','iframe')->src('/admin/articles/images');
 - container: a simple way to embed custom or related data
 as you seen in datagrid columns there is a dataform field that supports blade syntax or blade views:
 ```php
-$edit->add('author','Author','container')->content('edited by: {{ $model->author->fullname }}');
-$edit->add('author','Author','container')->view('articles.author_card'); //blade view file path 
+$edit->add('author','Author','container')
+     ->content('edited by: {{ $model->author->fullname }}');
+
+$edit->add('author','Author','container')
+     ->view('articles.author_card'); // path of a blade view with current $model injected in
 
 ```
