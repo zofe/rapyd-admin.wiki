@@ -95,6 +95,6 @@ $edit->add('author','Author','container')
      ->content('edited by: {{ $model->author->fullname }}');
 
 $edit->add('author','Author','container')
-     ->view('articles.author_card'); // path of a blade view with current $model injected in
+     ->view('articles.author_card'); // path of a blade view with $model injected
 
 ```
