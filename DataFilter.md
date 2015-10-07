@@ -7,14 +7,17 @@ It also support query scopes (see eloquent documentation), closures, and a cool 
    $filter->attributes(array('class'=>'form-inline'));
 
    //custom query scope, you can define the query logic in your model
-   $filter->add('search','Search text', 'text')->scope('myscope');
+   $filter->add('search','Search text', 'text')
+          ->scope('myscope');
       
    //cool deep "whereHas" (you must use DeepHasScope trait bundled on your model)
    //this can build a where on a very deep relation.field
-   $filter->add('search','Search text', 'text')->scope('hasRel','relation.relation.field')
+   $filter->add('search','Search text', 'text')
+          ->scope('hasRel','relation.relation.field');
    
    //closure query scope, you can define on the fly the where
-   $filter->add('search','Search text', 'text')->scope( function ($query, $value) {
+   $filter->add('search','Search text', 'text')
+          ->scope( function ($query, $value) {
          return $query->whereIn('field', ["1","3",$value]);
    })
 
