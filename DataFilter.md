@@ -21,7 +21,7 @@ It also support query scopes (see eloquent documentation), closures, and a cool 
    $filter->add('search','Search text', 'text')
           ->scope( function ($query, $value) {
          return $query->whereIn('field', ["1","3",$value]);
-   })
+   });
 
    $filter->submit('search');
    $filter->reset('reset');
