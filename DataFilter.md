@@ -4,7 +4,9 @@ It also support query scopes (see eloquent documentation), closures, and a cool 
 
 ```php
    $filter = \DataFilter::source(new Article);
-   $filter->attributes(array('class'=>'form-inline'));
+
+   //simple where 
+   $filter->add('title','Title', 'text');
 
    //custom query scope, you can define the query logic in your model
    $filter->add('search','Search text', 'text')
@@ -20,7 +22,6 @@ It also support query scopes (see eloquent documentation), closures, and a cool 
           ->scope( function ($query, $value) {
          return $query->whereIn('field', ["1","3",$value]);
    })
-
 
    $filter->submit('search');
    $filter->reset('reset');
