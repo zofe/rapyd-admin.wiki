@@ -5,7 +5,7 @@ It also support query scopes (see eloquent documentation), closures, and a cool 
 ```php
    $filter = \DataFilter::source(new Article);
 
-   //simple where 
+   //simple like 
    $filter->add('title','Title', 'text');
 
    //simple where with exact match
