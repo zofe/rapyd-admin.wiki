@@ -76,6 +76,7 @@ it support some local & format like date field
 $filter->add('publication_date','pub.date','daterange')->format('d/m/Y', 'it');
 ```
 - map:  simple google map (v3 api) that display and store map position 
+experimental, drag the marker to update position
 ```php
 $form->add('map','Position','map')->latlon('latitude','longitude'); //google map
 ```
