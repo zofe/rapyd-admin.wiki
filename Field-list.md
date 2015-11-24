@@ -75,7 +75,10 @@ it support some local & format like date field
 ```php
 $filter->add('publication_date','pub.date','daterange')->format('d/m/Y', 'it');
 ```
-
+- map:  simple google map (v3 api) that display and store map position 
+```php
+$form->add('map','Position','map')->latlon('latitude','longitude'); //google map
+```
 - auto:  a simple way to pass values to your model without output,  you must use insertValue() and/or updateValue() 
 ```php
 $filter->add('myfield','','auto')->insertValue('myvalue');
