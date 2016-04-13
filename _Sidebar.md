@@ -17,6 +17,7 @@ _editing_
 
 - [Complete Field List](https://github.com/zofe/rapyd-laravel/wiki/Field-list)
 - [Default Values](https://github.com/zofe/rapyd-laravel/wiki/Default-values)
+- [advanced stuff](https://github.com/zofe/rapyd-laravel/wiki/Advanced-Stuff)
 
 # Customize & Extend
 
