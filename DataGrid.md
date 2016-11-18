@@ -37,6 +37,17 @@ $grid->add('ucfirst(substr( {{ $body }}, 0,100))', 'Body');  //inline blade
 $grid->add('body', 'Body')->cell( function ($value) {
             return substr(strip_tags($value), 0, 20);
  });
+
+//you can also access to the entire row dataset
+$grid->add('revision', 'Article status')->cell( function ($value, $row) {
+            if ($row->is_visible) {
+                return '<u>'.link_to($row->full_url, "published", ['target'=>'_blank']).'</u>';
+            }
+            if ($row->pending_approval) {
+                return 'pending approval';
+            }
+            ..
+        });
 ...
 ```
 
