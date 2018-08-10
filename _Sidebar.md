@@ -1,6 +1,6 @@
 # Install
 
-- [Laravel 5.1, 5.0, 4.*](https://github.com/zofe/rapyd-laravel/wiki/Install)
+- [Laravel 5.6, 5.2-0, 4.*](https://github.com/zofe/rapyd-laravel/wiki/Install)
 
 
 # Widgets
